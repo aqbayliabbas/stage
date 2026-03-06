@@ -37,10 +37,7 @@ export const Navbar = () => {
 
             <div className="flex items-center gap-6">
                 <Show when="signed-out">
-                    <SignInButton forceRedirectUrl="/">
-                        <button className="text-[11px] text-zinc-500 font-bold uppercase tracking-[0.2em] hover:text-[#0a0a0b] transition-colors hidden sm:block">Sign in</button>
-                    </SignInButton>
-                    <SignUpButton forceRedirectUrl="/">
+                    <SignUpButton forceRedirectUrl="/discovery">
                         <Button className="px-8 py-3.5 text-[13px] uppercase tracking-widest bg-[#f5b731] text-white shadow-glow font-bold border-none hover:bg-[#f5b731]/90">Start Build</Button>
                     </SignUpButton>
                 </Show>

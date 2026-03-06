@@ -70,7 +70,7 @@ export const Hero = () => {
                     transition={{ delay: 0.8 }}
                     className="flex flex-col sm:flex-row items-center justify-center gap-8 mb-24 z-20 relative"
                 >
-                    <SignUpButton forceRedirectUrl="/">
+                    <SignUpButton forceRedirectUrl="/discovery">
                         <Button className="px-14 py-6 text-[18px] shadow-glow font-bold z-10 border-none bg-primary-yellow hover:bg-primary-yellow/90 text-near-black">Initialize Architecture</Button>
                     </SignUpButton>
                     <a href="#how-it-works" className="text-[14px] text-near-black font-bold uppercase tracking-widest hover:text-primary-yellow transition-colors flex items-center gap-2 group z-10">
