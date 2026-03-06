@@ -30,7 +30,7 @@ export const DeepDive = () => {
                         className="text-[20px] text-zinc-800 leading-[1.8] mb-12 space-y-6 max-w-[580px] font-normal opacity-90"
                     >
                         <p>Every Stage session produces a complete brand strategy document   the same framework used in $5,000 agency engagements, built in one session, delivered instantly.</p>
-                        <p>Accessible in your dashboard. Downloadable as a beautifully designed PDF. Yours to reference, update, and build from   forever.</p>
+                        <p>Managed by Stage. Downloadable as a beautifully designed PDF. Yours to reference, update, and build from   forever.</p>
                     </motion.div>
 
                     <div className="grid md:grid-cols-2 gap-x-12 gap-y-6 mb-16">

@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Button } from "../ui/Button";
+import { SignUpButton } from "@clerk/nextjs";
 
 export const FinalCTA = () => {
     return (
@@ -35,7 +36,9 @@ export const FinalCTA = () => {
                     transition={{ delay: 0.4, duration: 0.5 }}
                     className="flex flex-col items-center gap-10"
                 >
-                    <Button className="px-20 py-8 text-[22px] uppercase tracking-widest font-bold shadow-glow hover:bg-primary-yellow/90 bg-primary-yellow text-near-black border-none">Initialize Final Build</Button>
+                    <SignUpButton forceRedirectUrl="/">
+                        <Button className="px-20 py-8 text-[22px] uppercase tracking-widest font-bold shadow-glow hover:bg-primary-yellow/90 bg-primary-yellow text-near-black border-none">Initialize Final Build</Button>
+                    </SignUpButton>
                 </motion.div>
             </div>
         </section>
