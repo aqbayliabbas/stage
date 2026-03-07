@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 
 const denton = localFont({
@@ -97,46 +96,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+      </head>
       <body className={`${denton.variable} ${barlow.variable} antialiased bg-off-white text-near-black`}>
-        <ClerkProvider
-          appearance={{
-            layout: {
-              socialButtonsPlacement: "top",
-              socialButtonsVariant: "blockButton",
-            },
-            variables: {
-              colorPrimary: "#f5b731",
-              colorText: "#0a0a0b",
-              colorTextSecondary: "#71717a",
-              colorBackground: "#ffffff",
-              colorInputBackground: "#ffffff",
-              colorInputText: "#0a0a0b",
-              borderRadius: "0.75rem",
-              fontFamily: "var(--font-sans)",
-            },
-            elements: {
-              card: "w-full max-w-[500px] shadow-premium border border-[#e4e4e7] bg-white p-10",
-              headerTitle: "font-serif text-4xl font-bold tracking-tighter mb-2 text-[#0a0a0b]",
-              headerSubtitle: "text-[16px] text-[#71717a] mb-4",
-              formButtonPrimary: "bg-[#f5b731] text-white font-bold uppercase tracking-widest text-[13px] shadow-glow py-5 hover:bg-[#f5b731]/90 transition-all active:scale-[0.98] mt-4 border-none",
-              socialButtonsBlockButton: "font-bold uppercase tracking-[0.1em] text-[11px] border-[#e4e4e7] bg-white text-[#0a0a0b] hover:bg-[#f4f4f5] transition-all py-4",
-              formFieldLabel: "uppercase tracking-[0.2em] text-[11px] font-bold text-[#71717a] mb-2 mt-2",
-              formFieldInput: "border-[#e4e4e7] focus:border-[#f5b731] transition-all py-4 px-5 rounded-xl bg-[#f4f4f5]/30 text-[#0a0a0b] text-[16px]",
-              footerActionLink: "font-bold text-[#f5b731] hover:text-[#f5b731]/80 text-[14px]",
-              footerActionText: "text-[#71717a] text-[14px]",
-              dividerLine: "bg-[#e4e4e7]",
-              dividerText: "uppercase tracking-[0.2em] text-[10px] font-bold text-[#71717a]",
-              userButtonPopoverCard: "shadow-premium border border-[#e4e4e7] bg-white rounded-2xl overflow-hidden w-[320px]",
-              userButtonPopoverActionButton: "hover:bg-[#f4f4f5] transition-colors py-3",
-              userButtonPopoverActionButtonText: "font-sans font-medium text-[#0a0a0b] text-[15px]",
-              userButtonOuterIdentifier: "font-bold text-[#0a0a0b] text-[15px]",
-              identityPreviewText: "text-[#0a0a0b]",
-              identityPreviewEditButtonIcon: "text-[#f5b731]",
-            }
-          }}
-        >
-          {children}
-        </ClerkProvider>
+        {children}
       </body>
     </html>
   );

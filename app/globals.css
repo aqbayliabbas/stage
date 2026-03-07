@@ -29,7 +29,9 @@
 
 @layer base {
   body {
-    @apply font-sans;
+    @apply font-sans antialiased text-zinc-900;
+    letter-spacing: -0.015em;
+    line-height: 1.6;
   }
 
   h1,
@@ -38,7 +40,7 @@
   h4,
   h5,
   .serif {
-    @apply font-serif;
+    @apply font-serif tracking-tight;
   }
 }
 

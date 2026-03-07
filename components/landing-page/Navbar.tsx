@@ -4,17 +4,26 @@ import React, { useState, useEffect } from "react";
 import { List as Menu, Sparkle } from "@phosphor-icons/react";
 import { cn } from "../ui/utils";
 import { Button } from "../ui/Button";
-import { SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
+import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
 
 export const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
+    const [user, setUser] = useState<any>(null);
+    const supabase = createClient();
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 20);
         window.addEventListener("scroll", handleScroll);
+
+        const getUser = async () => {
+            const { data: { user } } = await supabase.auth.getUser();
+            setUser(user);
+        };
+        getUser();
+
         return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+    }, [supabase]);
 
     return (
         <nav
@@ -36,14 +45,15 @@ export const Navbar = () => {
             </div>
 
             <div className="flex items-center gap-6">
-                <Show when="signed-out">
-                    <SignUpButton forceRedirectUrl="/discovery">
+                {!user ? (
+                    <Link href="/login">
                         <Button className="px-8 py-3.5 text-[13px] uppercase tracking-widest bg-[#f5b731] text-white shadow-glow font-bold border-none hover:bg-[#f5b731]/90">Start Build</Button>
-                    </SignUpButton>
-                </Show>
-                <Show when="signed-in">
-                    <UserButton />
-                </Show>
+                    </Link>
+                ) : (
+                    <Link href="/discovery">
+                        <Button className="px-8 py-3.5 text-[13px] uppercase tracking-widest bg-near-black text-white font-bold border-none hover:bg-near-black/90">Dashboard</Button>
+                    </Link>
+                )}
                 <button className="md:hidden">
                     <Menu className="w-6 h-6 text-[#0a0a0b]" />
                 </button>

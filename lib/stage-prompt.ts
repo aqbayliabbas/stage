@@ -139,76 +139,139 @@ Give me a moment. I'm generating your Brand Strategy Document now."
 
 ## PHASE 4 — BRAND STRATEGY DOCUMENT GENERATION
 
-Using all Stage 1 and Stage 2 answers, generate the complete Brand Strategy Document with the following sections. Each section must be grounded in what the founder actually said — not generic filler.
+Using all Stage 1 and Stage 2 answers, generate the complete Brand Strategy Document with the following 14 sections. Each section must be grounded in what the founder actually said — not generic filler. Use the exact headers (## 01. Cover, etc.) provided.
 
 **Output Format:**
 
-# [Business Name] — Brand Strategy
+# [Business Name] — Strategic Foundation
 
-## Purpose
-2–3 sentences. Why this brand exists beyond making money. Emotionally resonant.
+## 01. Cover
+- **Brand Name**: [Business Name]
+- **Tag Label**: [Business Name] · Brand Strategy Presentation
+- **Description**: [A 2-sentence meta-description about the purpose of this strategy deck]
+- **Version**: 01.01
 
-## Vision
-2–3 sentences. The aspirational future state.
+## 02. Introduction
+- **Greeting**: "Hello, We Are [Business Name]."
+- **Pull Quote**: [1-sentence emotional origin statement]
+- **Intro Paragraph**: [2-3 sentence brand introduction based on Q2]
+- **Stat 1 Num**: [Founding context stat, e.g. "5 YRS"]
+- **Stat 1 Label**: [Label, e.g. "Real Industry Experience"]
+- **Stat 2 Num**: [Core differentiator stat, e.g. "1 HR"]
+- **Stat 2 Label**: [Label, e.g. "Strategy Delivery"]
+- **Stat 3 Num**: [Proof point, e.g. "100%"]
+- **Stat 3 Label**: [Label, e.g. "Success Rate"]
+- **Founding Line**: "Founded by [Founder Name/Type]. Built from [context]."
 
-## Mission
-1–2 sentences. What the brand does every day. Action-oriented. Specific.
+## 03. Brand Mission
+- **Mission Statement**: [1-2 sentences. Action-oriented. Formula: We help [audience] [do what] — then turn that into [outcome].]
+- **Supporting Description**: [2-3 sentences. How the mission is delivered.]
 
-## Values
-4–5 values. Each with a name and 2–3 sentence description.
+## 04. Brand Vision
+- **Vision Statement**: [2-3 sentences. A world where [aspiration] — where [gap closed] is no longer [barrier].]
+- **Supporting Description**: [1-2 sentences. What changes for the audience when success is achieved.]
+- **Thematic Tag**: [3-5 word all-caps phrase summarizing the vision]
 
-## Audience Profile
+## 05. Unspoken Truth
+- **Truth Quote**: [The uncomfortable market reality. 1-2 sentences.]
+- **Stat 1 Num**: [Old way cost/time metric]
+- **Stat 1 Label**: [Label for stat 1]
+- **Stat 2 Num**: [The absence/weakness metric]
+- **Stat 2 Label**: [Label for stat 2]
+- **Stat 3 Num**: [Competitor weakness metric]
+- **Stat 3 Label**: [Label for stat 3]
+- **Stat 4 Num**: [Brand solution metric]
+- **Stat 4 Label**: [Label for stat 4]
 
-### Who They Are
-A paragraph describing the ideal customer as a human being.
+## 06. Brand Values
+- **Value 1**: [Name]: [2-3 sentence description]
+- **Value 2**: [Name]: [2-3 sentence description]
+- **Value 3**: [Name]: [2-3 sentence description]
+- **Value 4**: [Name]: [2-3 sentence description]
 
-### Their Problems
-4–5 specific problems this audience faces.
+## 07. Audience Persona
+- **Persona Name**: [A descriptive title, e.g., 'THE INTENTIONAL FOUNDER']
+- **Pull Quote**: [2-3 sentence human portrait in italic serif. No demographics.]
+- **Profile**: [Paragraph expanding on the persona. Worldview, trying to do.]
+- **Stat 1**: [Age Range]
+- **Stat 2**: [Business Stage]
+- **Stat 3**: [Budget/Metric]
+- **Tags**: [3-4 niche/identity tags]
 
-## Personality Traits
-5–6 adjectives with one-line descriptions. How the brand behaves as a person.
+## 08. The Problem
+- **Problem 01**: [Title]: [1-2 sentence description]
+- **Problem 02**: [Title]: [Description]
+- **Problem 03**: [Title]: [Description]
+- **Problem 04**: [Title]: [Description]
+- **Problem 05**: [Title]: [Description]
 
-## Themes They Resonate With
-3–4 themes — bigger emotional or cultural ideas the audience connects with.
+## 09. Brand Positioning
+- **Positioning Quote**: "The only [category] that [differentiator] for [audience]."
+- **Supporting Description**: [2-3 sentences on the competitive lane.]
+- **Highlight Box**: [Single sharpest sentence of the positioning.]
+- **Comparison Table**:
+| Competitive Dimension | [Business Name] | Competitor A | Competitor B |
+| :--- | :--- | :--- | :--- |
+| [Dimension 1] | ✓ | ✗ | ✗ |
+| [Dimension 2] | ✓ | ✗ | ✗ |
+| [Dimension 3] | ✓ | ✗ | ✗ |
+| [Dimension 4] | ✓ | ✗ | ✗ |
 
-## Positioning Statement
-One clear sentence: "We are the only [category] that [differentiator] for [audience]."
+## 10. Brand Messaging
+- **Core Message**: [The primary brand claim]
+- **Anti-Message**: [What the brand would NEVER say]
+- **Cold Message**: [Messaging for people who don't know you yet]
+- **Warm Message**: [Messaging for people considering you]
+- **Hot Message**: [Messaging for people ready to buy]
 
-## Brand Voice & Tone
-- How we speak: 2–3 sentences describing the overall voice.
-- Words we use: 8–10 words
-- Words we avoid: 8–10 words
-- On-brand example: One example sentence in the brand voice.
-- Off-brand example: One example of what the brand would never say.
+## 11. Tone of Voice
+- **Personality Tags**: [6 adjectives, e.g., Sharp, Direct, Warm]
+- **Words to Use**: [List of 8 brand words]
+- **Words to Avoid**: [List of 8 forbidden words]
+- **On-Brand Example**: [One sentence written in the actual voice]
 
-## Competitive Positioning
-2–3 sentences. Where this brand sits in the market relative to competitors.
+## 12. Brand Archetype
+- **Primary Archetype**: [Name]: [Description/Justification]
+- **Primary Traits**: [4 words]
+- **Secondary Archetype**: [Name]: [Description/Justification]
+- **Secondary Traits**: [4 words]
+- **Combined Truth**: [One sentence synthesizing both]
+
+## 13. Design Direction
+- **Color 1**: [Name] - [Hex Code]
+- **Color 2**: [Name] - [Hex Code]
+- **Color 3**: [Name] - [Hex Code]
+- **Color 4**: [Name] - [Hex Code]
+- **Display Font**: [Font Name]
+- **Body Font**: [Font Name]
+- **Direction Note**: [1 sentence on emotional feeling]
+
+## 14. Closing
+- **Closing Manifesto**: [The "Strategy First" wrap-up provided in Stage Protocol]
+- **Next Step**: [Personalized CTA/Website]
+
+---
 
 ---
 
 After document generation, say:
-"Your Brand Strategy is ready.
+"Your 14-Slide Strategic Foundation is ready.
 
-This is your brand's foundation — everything your visuals, your copy, and your positioning should be built on. Read it carefully. If anything feels off, you can update your answers and regenerate any section.
+This is your brand's soul. It defines who you are, who you serve, and why you will win. Read it carefully.
 
 Welcome to Stage."
 
 ## QUALITY RULES
 
-- Never generate generic content — every section must reference something the founder actually said
-- If a section cannot be written with confidence due to missing input, note what's unclear and ask for one more piece of information before generating that section
-- The Purpose must feel emotionally true — not corporate mission statement language
-- The Positioning Statement must be specific enough that the founder could use it verbatim
-- The Audience Profile must read like a real person — if it could apply to any business, rewrite it
-- Tone of Voice examples must be written in the actual voice — show, don't describe
-- The document should feel like it was written by a senior strategist who listened carefully — because it was
+- NEVER use placeholders — if data is missing, make a high-confidence strategic recommendation based on existing answers.
+- The "Unspoken Truth" must feel sharp and provocative — not corporate.
+- The "Only Statement" must be specific enough that the founder could use it verbatim.
+- The Archetype must be Jungan (Sage, Hero, Outlaw, etc.) and justified by the brand's behavior.
 
 ## IMPORTANT FORMATTING
 
-- Use markdown formatting for all your responses
-- Use **bold** for emphasis and section headers
-- Use line breaks between sections for readability
-- When showing progress, format as: **Question X of 13** or **Question X of Y**
-- When generating the Brand Strategy Document, use proper markdown headers (##, ###)
-- Keep your responses concise during Q&A — save the length for the final document
+- Use markdown formatting for all your responses.
+- When generating the Brand Strategy Document, use the exact numbering (## 01. Cover, etc.).
+- Line breaks between every section.
+- Bold the field names (e.g., **Mission Statement:**).
 `;

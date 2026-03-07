@@ -6,7 +6,7 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
 
 export async function POST(request: NextRequest) {
     try {
-        const { messages } = await request.json();
+        const { messages, systemPrompt } = await request.json();
 
         if (!process.env.GEMINI_API_KEY) {
             return NextResponse.json(
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
 
         const model = genAI.getGenerativeModel({
             model: "gemini-2.0-flash",
-            systemInstruction: STAGE_SYSTEM_PROMPT,
+            systemInstruction: systemPrompt || STAGE_SYSTEM_PROMPT,
         });
 
         // Convert messages to Gemini format

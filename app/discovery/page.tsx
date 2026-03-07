@@ -2,9 +2,12 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { PaperPlaneTilt, Sparkle, ArrowDown, Spinner, DownloadSimple } from "@phosphor-icons/react";
+import { PaperPlaneTilt, Sparkle, ArrowDown, Spinner, DownloadSimple, CheckCircle, SignOut } from "@phosphor-icons/react";
 import { cn } from "@/components/ui/utils";
-import { UserButton } from "@clerk/nextjs";
+import { BrandStrategySlides } from "@/components/BrandStrategySlides";
+import { isSupabaseConfigured, supabase as supabaseClient } from "@/lib/supabase";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 
 interface Message {
     role: "user" | "assistant";
@@ -38,6 +41,9 @@ function renderMarkdown(text: string): string {
 }
 
 export default function DiscoveryPage() {
+    const supabase = createClient();
+    const router = useRouter();
+    const [user, setUser] = useState<any>(null);
     const [messages, setMessages] = useState<Message[]>([]);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
@@ -46,6 +52,19 @@ export default function DiscoveryPage() {
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const messagesContainerRef = useRef<HTMLDivElement>(null);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+    useEffect(() => {
+        const getUser = async () => {
+            const { data: { user: authUser } } = await supabase.auth.getUser();
+            setUser(authUser);
+        };
+        getUser();
+    }, [supabase]);
+
+    const handleLogout = async () => {
+        await supabase.auth.signOut();
+        router.push("/login");
+    };
 
     const scrollToBottom = useCallback(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -75,6 +94,13 @@ export default function DiscoveryPage() {
         }
     }, [input]);
 
+    // Keep focus on input after AI finished thinking or when starting
+    useEffect(() => {
+        if (!isLoading && hasStarted && textareaRef.current) {
+            textareaRef.current.focus();
+        }
+    }, [isLoading, hasStarted]);
+
     const TRIGGER_MESSAGE: Message = { role: "user", content: "I just signed up. Start the brand discovery session." };
 
     const startDiscovery = async () => {
@@ -92,7 +118,6 @@ export default function DiscoveryPage() {
 
             const data = await response.json();
             if (data.message) {
-                // Store both the trigger AND the response so Gemini always has full history
                 setMessages([TRIGGER_MESSAGE, { role: "assistant", content: data.message }]);
             }
         } catch {
@@ -114,7 +139,6 @@ export default function DiscoveryPage() {
         setInput("");
         setIsLoading(true);
 
-        // Reset textarea height
         if (textareaRef.current) {
             textareaRef.current.style.height = "auto";
         }
@@ -147,39 +171,85 @@ export default function DiscoveryPage() {
         }
     };
 
-    // Check if the last message contains the brand strategy document
     const lastMessage = messages[messages.length - 1];
-    const hasDocument = lastMessage?.role === "assistant" &&
-        lastMessage.content.includes("Brand Strategy") &&
-        lastMessage.content.includes("Purpose") &&
-        lastMessage.content.includes("Vision") &&
-        lastMessage.content.includes("Positioning");
+    const isAssistant = lastMessage?.role === "assistant";
+    const hasDocument = isAssistant &&
+        (lastMessage.content.includes("Strategic Foundation") ||
+            lastMessage.content.includes("01. Cover") ||
+            lastMessage.content.includes("02. Introduction"));
+
+    const [businessName, setBusinessName] = useState("Your Brand");
+    const [isSaving, setIsSaving] = useState(false);
+
+    const handleSave = async () => {
+        if (!user || !hasDocument || isSaving) return;
+
+        if (!isSupabaseConfigured) {
+            alert("Supabase is not configured yet. Please add your SUPABASE_URL and SUPABASE_ANON_KEY to .env.local.");
+            window.location.href = '/';
+            return;
+        }
+
+        setIsSaving(true);
+        try {
+            // profiles sync
+            await supabaseClient!.from('profiles').upsert({
+                id: user.id,
+                email: user.email,
+                updated_at: new Date().toISOString()
+            });
+
+            const { error } = await supabaseClient!.from('brand_strategies').insert([
+                {
+                    user_id: user.id,
+                    business_name: businessName,
+                    strategy_content: lastMessage.content,
+                    resume: lastMessage.content.substring(0, 300) + "..."
+                }
+            ]);
+
+            if (error) throw error;
+            router.push('/');
+        } catch (error) {
+            console.error("Save failed:", error);
+            alert("Failed to save strategy. Please try again.");
+        } finally {
+            setIsSaving(false);
+        }
+    };
+
+    useEffect(() => {
+        if (messages.length >= 3) {
+            const nameMsg = messages[2];
+            if (nameMsg && nameMsg.role === "user") {
+                setBusinessName(nameMsg.content.trim());
+            }
+        }
+    }, [messages]);
 
     return (
         <div className="h-screen flex flex-col bg-white relative overflow-hidden">
-            {/* Minimal top bar */}
             <header className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-5 bg-white/80 backdrop-blur-xl border-b border-zinc-100/50">
                 <div className="flex items-center gap-2">
                     <Sparkle size={20} weight="fill" className="text-primary-yellow" />
                     <span className="text-[24px] font-serif font-bold tracking-tighter text-near-black">Stage</span>
                 </div>
                 <div className="flex items-center gap-6">
-                    {hasDocument && (
-                        <motion.button
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className="flex items-center gap-2 px-5 py-2.5 bg-near-black text-white rounded-lg text-[11px] font-bold uppercase tracking-[0.15em] hover:bg-near-black/90 transition-all"
-                            onClick={() => window.print()}
-                        >
-                            <DownloadSimple size={16} weight="bold" />
-                            Export PDF
-                        </motion.button>
+                    <button
+                        onClick={handleLogout}
+                        className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-widest text-zinc-400 hover:text-near-black transition-colors"
+                    >
+                        <SignOut size={18} />
+                        Logout
+                    </button>
+                    {user && (
+                        <div className="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-[11px] font-bold text-zinc-500 border border-zinc-200">
+                            {user.email?.[0].toUpperCase()}
+                        </div>
                     )}
-                    <UserButton />
                 </div>
             </header>
 
-            {/* Welcome screen before discovery starts */}
             {!hasStarted && (
                 <div className="flex-1 flex items-center justify-center px-6">
                     <motion.div
@@ -222,10 +292,8 @@ export default function DiscoveryPage() {
                 </div>
             )}
 
-            {/* Chat interface */}
             {hasStarted && (
                 <>
-                    {/* Messages area */}
                     <div
                         ref={messagesContainerRef}
                         className="flex-1 overflow-y-auto pt-24 pb-40 px-4 md:px-6"
@@ -233,38 +301,75 @@ export default function DiscoveryPage() {
                         <div className="max-w-[780px] mx-auto space-y-1">
                             <AnimatePresence mode="popLayout">
                                 {messages.filter((_, i) => i > 0).map((msg, idx) => (
-                                    <motion.div
-                                        key={idx}
-                                        initial={{ opacity: 0, y: 15 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ duration: 0.4, ease: "easeOut" }}
-                                        className={cn(
-                                            "flex w-full",
-                                            msg.role === "user" ? "justify-end" : "justify-start"
-                                        )}
-                                    >
-                                        <div
+                                    <React.Fragment key={idx}>
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 15 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{ duration: 0.4, ease: "easeOut" }}
                                             className={cn(
-                                                "max-w-[90%] md:max-w-[85%]",
-                                                msg.role === "user"
-                                                    ? "bg-near-black text-white rounded-2xl rounded-br-md px-6 py-4 my-3 shadow-lg"
-                                                    : "py-6 px-2 text-near-black"
+                                                "flex w-full",
+                                                msg.role === "user" ? "justify-end" : "justify-start"
                                             )}
                                         >
-                                            {msg.role === "assistant" ? (
-                                                <div
-                                                    className="prose prose-zinc max-w-none text-[16px] leading-[1.8] font-sans [&_h1]:font-serif [&_h2]:font-serif [&_h3]:font-serif [&_strong]:text-near-black"
-                                                    dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.content) }}
-                                                />
-                                            ) : (
-                                                <p className="text-[16px] leading-[1.7] font-sans">{msg.content}</p>
+                                            <div
+                                                className={cn(
+                                                    "max-w-[90%] md:max-w-[85%]",
+                                                    msg.role === "user"
+                                                        ? "bg-near-black text-white rounded-2xl rounded-br-md px-6 py-4 my-3 shadow-lg"
+                                                        : "py-6 px-2 text-near-black"
+                                                )}
+                                            >
+                                                {msg.role === "assistant" ? (
+                                                    <div
+                                                        className="prose prose-zinc max-w-none text-[16px] leading-[1.8] font-sans [&_h1]:font-serif [&_h2]:font-serif [&_h3]:font-serif [&_strong]:text-near-black"
+                                                        dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.content) }}
+                                                    />
+                                                ) : (
+                                                    <p className="text-[16px] leading-[1.7] font-sans">{msg.content}</p>
+                                                )}
+                                            </div>
+                                        </motion.div>
+
+                                        {msg.role === "assistant" &&
+                                            idx === messages.filter((_, i) => i > 0).length - 1 &&
+                                            hasDocument && (
+                                                <motion.div
+                                                    initial={{ opacity: 0, y: 30 }}
+                                                    animate={{ opacity: 1, y: 0 }}
+                                                    transition={{ delay: 0.5, duration: 0.8 }}
+                                                    className="w-full py-12"
+                                                >
+                                                    <BrandStrategySlides
+                                                        businessName={businessName}
+                                                        documentContent={msg.content}
+                                                    />
+
+                                                    <div className="flex flex-col items-center gap-6 mt-16 pb-20">
+                                                        <div className="flex items-center gap-3 px-6 py-3 bg-green-50 text-green-700 font-bold text-[13px] uppercase tracking-wider">
+                                                            <CheckCircle size={20} weight="fill" />
+                                                            Strategic Foundation Complete
+                                                        </div>
+                                                        <button
+                                                            onClick={handleSave}
+                                                            disabled={isSaving}
+                                                            className="px-8 py-4 bg-zinc-900 text-white font-bold text-[15px] rounded-xl hover:bg-zinc-800 transition-all shadow-xl flex items-center gap-2"
+                                                        >
+                                                            {isSaving ? (
+                                                                <>
+                                                                    <Spinner size={18} className="animate-spin" />
+                                                                    Saving Strategy
+                                                                </>
+                                                            ) : (
+                                                                'Save & Finish Session'
+                                                            )}
+                                                        </button>
+                                                    </div>
+                                                </motion.div>
                                             )}
-                                        </div>
-                                    </motion.div>
+                                    </React.Fragment>
                                 ))}
                             </AnimatePresence>
 
-                            {/* Typing indicator */}
                             {isLoading && (
                                 <motion.div
                                     initial={{ opacity: 0, y: 10 }}
@@ -278,12 +383,12 @@ export default function DiscoveryPage() {
                                                     key={i}
                                                     animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1, 0.8] }}
                                                     transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }}
-                                                    className="w-2 h-2 rounded-full bg-primary-yellow"
+                                                    className="w-1.5 h-1.5 rounded-full bg-zinc-900"
                                                 />
                                             ))}
                                         </div>
-                                        <span className="text-[12px] text-zinc-400 font-bold uppercase tracking-[0.15em]">
-                                            Thinking...
+                                        <span className="text-[13px] text-zinc-400 font-semibold tracking-tight">
+                                            Processing
                                         </span>
                                     </div>
                                 </motion.div>
@@ -293,7 +398,6 @@ export default function DiscoveryPage() {
                         </div>
                     </div>
 
-                    {/* Scroll to bottom button */}
                     <AnimatePresence>
                         {showScrollDown && (
                             <motion.button
@@ -308,7 +412,6 @@ export default function DiscoveryPage() {
                         )}
                     </AnimatePresence>
 
-                    {/* Input area */}
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-white via-white to-white/0 pt-12 pb-6 px-4 md:px-6">
                         <div className="max-w-[780px] mx-auto">
                             <div className="relative bg-white border border-zinc-200 rounded-2xl shadow-[0_-10px_40px_rgba(0,0,0,0.04)] overflow-hidden focus-within:border-primary-yellow/50 focus-within:shadow-[0_0_0_3px_rgba(245,183,49,0.1)] transition-all">

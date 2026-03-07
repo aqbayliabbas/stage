@@ -1,11 +1,23 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "../ui/Button";
-import { SignUpButton } from "@clerk/nextjs";
+import { createClient } from "@/lib/supabase/client";
+import Link from "next/link";
 
 export const FinalCTA = () => {
+    const [user, setUser] = useState<any>(null);
+    const supabase = createClient();
+
+    useEffect(() => {
+        const getUser = async () => {
+            const { data: { user } } = await supabase.auth.getUser();
+            setUser(user);
+        };
+        getUser();
+    }, [supabase]);
+
     return (
         <section className="bg-near-black py-64 px-6 md:px-12 relative overflow-hidden text-center mx-6 md:mx-12 mb-12 rounded-3xl dots-dark">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none">
@@ -36,9 +48,9 @@ export const FinalCTA = () => {
                     transition={{ delay: 0.4, duration: 0.5 }}
                     className="flex flex-col items-center gap-10"
                 >
-                    <SignUpButton forceRedirectUrl="/discovery">
+                    <Link href={user ? "/discovery" : "/login"}>
                         <Button className="px-20 py-8 text-[22px] uppercase tracking-widest font-bold shadow-glow hover:bg-primary-yellow/90 bg-primary-yellow text-near-black border-none">Initialize Final Build</Button>
-                    </SignUpButton>
+                    </Link>
                 </motion.div>
             </div>
         </section>
